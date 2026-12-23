@@ -1,12 +1,13 @@
 # Builds the Docker image and publishes it to GitHub's registry, ghcr.io/<owner>/wakeproxy:
 #   push to main   -> :main
+#   push to feature/forwarded-client-ip -> :feature-forwarded-client-ip
 #   tag v1.2.3     -> :1.2.3, :1.2, :1, :latest
 # Pull requests only build it (nothing is published). For amd64 and arm64.
 name: image
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/forwarded-client-ip]
     tags: ["v*"]
   pull_request:
 
